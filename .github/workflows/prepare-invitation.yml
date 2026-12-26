@@ -1,0 +1,501 @@
+name: Prepare wedding evening for Pages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prepare-invitation.yml']
+
+jobs:
+  prepare:
+    if: github.event.before == '63bf77f58f12e4c0cb3cd7dc8963b0a9499e5fe4'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Extract the existing invitation and matching assets
+        run: |
+          set -euo pipefail
+          test ! -e docs
+          echo '5c2dbf84070b363cf63f8bf77bb898e46af09fffa7a09537e2806c5237d9a854  Manay-Kirti-Invitation (2).zip' | sha256sum --check
+          unzip -q 'Manay-Kirti-Invitation (2).zip' -d docs -x 'art/sleeve[012].webp' 'art/tilak.webp'
+          sed -i 's/\r$//' docs/Manay-Kirti.ics
+      - name: Update the invitation, event details and calendar
+        working-directory: docs
+        run: |
+          set -euo pipefail
+          patch --batch --fuzz=0 -p1 <<'INVITATION'
+          --- a/Manay-Kirti.ics
+          +++ b/Manay-Kirti.ics
+          @@ -7,40 +6,0 @@
+          -UID:mk-20270123T070000Z@manay-kirti.invite
+          -DTSTAMP:20261223T114024Z
+          -DTSTART:20270123T070000Z
+          -SUMMARY:Manay & Kirti — Tilak Ceremony
+          -LOCATION:Golden Dream Banquet\, Khasra No. 607\, near Diamond Crown\, Hoshi
+          - yarpur\, Sector 51\, Noida\, Uttar Pradesh 201303
+          -URL:https://share.google/d4YzzLvKc7QsHRWIg
+          -DESCRIPTION:https://share.google/d4YzzLvKc7QsHRWIg
+          -END:VEVENT
+          -BEGIN:VEVENT
+          -UID:mk-20270123T133000Z@manay-kirti.invite
+          -DTSTAMP:20261223T114024Z
+          -DTSTART:20270123T133000Z
+          -SUMMARY:Manay & Kirti — Sangeet
+          -LOCATION:Golden Dream Banquet\, Khasra No. 607\, near Diamond Crown\, Hoshi
+          - yarpur\, Sector 51\, Noida\, Uttar Pradesh 201303
+          -URL:https://share.google/d4YzzLvKc7QsHRWIg
+          -DESCRIPTION:https://share.google/d4YzzLvKc7QsHRWIg
+          -END:VEVENT
+          -BEGIN:VEVENT
+          -UID:mk-20270124T023000Z@manay-kirti.invite
+          -DTSTAMP:20261223T114024Z
+          -DTSTART:20270124T023000Z
+          -SUMMARY:Manay & Kirti — Mamera (Bhaat)
+          -LOCATION:Golden Dream Banquet\, Khasra No. 607\, near Diamond Crown\, Hoshi
+          - yarpur\, Sector 51\, Noida\, Uttar Pradesh 201303
+          -URL:https://share.google/d4YzzLvKc7QsHRWIg
+          -DESCRIPTION:https://share.google/d4YzzLvKc7QsHRWIg
+          -END:VEVENT
+          -BEGIN:VEVENT
+          -UID:mk-20270124T053000Z@manay-kirti.invite
+          -DTSTAMP:20261223T114024Z
+          -DTSTART:20270124T053000Z
+          -SUMMARY:Manay & Kirti — Haldi
+          -LOCATION:Golden Dream Banquet\, Khasra No. 607\, near Diamond Crown\, Hoshi
+          - yarpur\, Sector 51\, Noida\, Uttar Pradesh 201303
+          -URL:https://share.google/d4YzzLvKc7QsHRWIg
+          -DESCRIPTION:https://share.google/d4YzzLvKc7QsHRWIg
+          -END:VEVENT
+          -BEGIN:VEVENT
+          @@ -48,2 +8,3 @@
+          -DTSTAMP:20261223T114024Z
+          -DTSTART:20270124T130000Z
+          +SEQUENCE:1
+          +DTSTAMP:20261226T101210Z
+          +DTSTART:20270124T123000Z
+          @@ -58 +19,2 @@
+          -DTSTAMP:20261223T114024Z
+          +SEQUENCE:0
+          +DTSTAMP:20261226T101210Z
+          @@ -69 +31,2 @@
+          -DTSTAMP:20261223T114024Z
+          +SEQUENCE:0
+          +DTSTAMP:20261226T101210Z
+          --- a/Read-me.txt
+          +++ b/Read-me.txt
+          @@ -1,2 +1,6 @@
+          -Manay & Kirti
+          -23 and 24 January 2027  •  Golden Dream Banquet, Noida
+          +Manay & Kirti  •  Wedding evening
+          +Sunday, 24 January 2027  •  Golden Dream Banquet, Noida
+          +
+          +6 PM   Baraat
+          +8 PM onwards   Reception
+          +Followed by midnight pheras
+          @@ -5,6 +9 @@
+          -Extract the whole ZIP. Open index.html in a browser, keeping the art and fonts folders beside it. For static hosting, put index.html and the other site files at the root of the deployment.
+          -
+          -Scroll past India Gate and the M&K signs, or use the menu to jump to the family card, illustrated story, countdown, schedule, outfit guide, venue or baraat. Tap the auto to honk. Tap a sketch to read the story. Tap a function on the full schedule to see its record, then select What to wear. Select Open Our Invitation Letter beneath the countdown to read Manay and Kirti’s note. You can also choose A letter from us in the menu.
+          -
+          -SOUND
+          -The music is set to play as soon as the invitation opens. The full instrumental starts from the beginning. If the browser requires a tap, tap Ride with music to start both the song and the ride. The song loops throughout the invitation. Tapping a record or switching functions keeps your place in the song. Use the music icon at the top to pause or resume.
+          +Extract the ZIP and open index.html in a browser. For static hosting, place index.html, the other site files and the art and fonts folders together at the root of the deployment.
+          @@ -13 +12,3 @@
+          -The venue button opens the supplied Google listing. Guests can select Directions there. Add to calendar offers seven entries. A separate copy is included as Manay-Kirti.ics. All times are for India. Midnight pheras are at the beginning of 25 January, following the reception on 24 January.
+          +Choose Evening schedule from the menu to see the times. Select a function to see its illustrated record, or choose What to wear for the evening’s dress code.
+          +Choose View venue for the address, then Find venue to open the map. Add to calendar saves all three entries. A separate copy is included as Manay-Kirti.ics. All times are in India Standard Time. The midnight pheras are at the start of 25 January, immediately after the Reception.
+          +RSVP prepares a WhatsApp message. Guests pick a chat and press Send in WhatsApp. The website does not store replies. WhatsApp and the venue link need an internet connection.
+          @@ -15 +16,2 @@
+          -RSVP prepares a WhatsApp message. Guests choose a chat and press Send in WhatsApp. No replies are stored on the site. The venue link and WhatsApp need internet access.
+          +MUSIC
+          +The music starts on opening wherever the browser allows it. If prompted, tap Ride with music. The same song plays through the whole invitation. Tap the sound icon to pause or resume.
+          @@ -18 +20 @@
+          -Wedding details, story copy and outfit suggestions are in wedding.js. The audio element in index.html points to art/instrumental.mp3. The first-tap fallback and sound controls are in opening.js. The personal letter and family card are in index.html. The drawings and audio are in art. The three smaller opening illustrations are for phones. Keep artwork.js beside index.html so the remaining images can load in the background. Preserve the folder names and the case of filenames. The calendar is generated at runtime from the dates in wedding.js. If you change the schedule, refresh the separate calendar copy as well.
+          +The event details, address, story and outfit suggestions are in wedding.js. The letter and family details are in index.html. The calendar download uses the schedule in wedding.js. Refresh the separate calendar file if the schedule changes.
+          --- a/index.html
+          +++ b/index.html
+          @@ -7,2 +7,2 @@
+          -  <title>Manay &amp; Kirti · 23 &amp; 24 January 2027</title>
+          -  <meta name="description" content="Join Manay and Kirti at Golden Dream Banquet, Noida. Read their letter, explore their story and save the celebrations to your calendar.">
+          +  <title>Manay &amp; Kirti · 24 January 2027</title>
+          +  <meta name="description" content="Join Manay and Kirti at Golden Dream Banquet, Noida, on 24 January 2027. Baraat at 6 PM and Reception from 8 PM onwards, followed by midnight pheras.">
+          @@ -20 +20 @@
+          -  <script src="opening.js" defer></script>
+          +  <link rel="preload" href="opening.js" as="script">
+          @@ -27 +27 @@
+          -<audio id="soundtrack" src="art/instrumental.mp3" autoplay preload="auto" loop></audio>
+          +<audio id="soundtrack" src="art/instrumental.mp3" autoplay playsinline preload="auto" loop></audio>
+          @@ -42 +42 @@
+          -    <div class="eyebrow intro">The wedding of</div>
+          +    <div class="eyebrow intro">Baraat &amp; Reception</div>
+          @@ -44 +44 @@
+          -    <div class="when"><span data-val="dates">23 &amp; 24 January 2027</span><svg class="heart" aria-hidden="true" viewBox="0 0 32 32"><path d="M15 29C11 23 0 17 1 9Q4-1 15 7Q26-4 30 7C33 15 23 21 15 29Z"/></svg><span data-val="city">Delhi</span></div>
+          +    <div class="when"><span data-val="dates">24 January 2027</span><svg class="heart" aria-hidden="true" viewBox="0 0 32 32"><path d="M15 29C11 23 0 17 1 9Q4-1 15 7Q26-4 30 7C33 15 23 21 15 29Z"/></svg><span data-val="city">Delhi</span></div>
+          @@ -46,0 +47 @@
+          +  <script src="opening.js" async></script>
+          @@ -55 +56 @@
+          -    <p>Join our now one XL <span class="surnames">“Mehta’s &amp; Goel’s”</span> family for two days of music, dancing, celebrations and pheras under the stars.</p>
+          +    <p>Join us for the Baraat at 6 PM and the Reception from 8 PM onwards, followed by midnight pheras.</p>
+          @@ -116 +117 @@
+          -        <div id="clock" role="timer" aria-label="Time until Tilak Ceremony"></div>
+          +        <div id="clock" role="timer" aria-label="Time until the Baraat"></div>
+          @@ -119 +120 @@
+          -    <div class="firstTime">Tilak Ceremony · 23 Jan 2027 · 12:30 PM IST</div>
+          +    <div class="firstTime">Baraat · 24 Jan 2027 · 6 PM IST</div>
+          @@ -137 +138 @@
+          -          <div class="tracklinks"><button id="wear">What to wear</button><button data-open="programme">Full schedule</button></div>
+          +          <div class="tracklinks"><button id="wear" data-open="looks">What to wear</button><button data-open="programme">Evening schedule</button></div>
+          @@ -151 +152 @@
+          -      <div class="eyebrow">All celebrations at</div>
+          +      <div class="eyebrow">Wedding venue</div>
+          @@ -159 +159,0 @@
+          -    <div class="eyebrow kicker"><i></i>One last thing<i></i></div>
+          @@ -162,3 +162,4 @@
+          -  </section>
+          -  <div id="gateNames" hidden><span data-val="groom"></span> <i>&amp;</i> <span data-val="bride"></span></div>
+          -  <button id="stepIn" class="pill" data-go="13" hidden>Join the baraat</button>
+          +    <p class="sharing"><span class="eyebrow">Sharing the Joy</span>Haiyanshi Mehta</p>
+          +  </section>
+          +  <div id="gateLogo" role="img" aria-label="Manay and Kirti monogram" hidden></div>
+          +  <button id="stepIn" class="pill" data-go="9" hidden>Join the baraat</button>
+          @@ -185 +186 @@
+          -    <button data-open="programme">Full schedule</button>
+          +    <button data-open="programme">Evening schedule</button>
+          @@ -188,2 +189,2 @@
+          -    <button data-go="11">Venue &amp; directions</button>
+          -    <button data-go="12">Join the baraat</button>
+          +    <button data-go="7">Venue &amp; directions</button>
+          +    <button data-go="8">Join the baraat</button>
+          @@ -204,3 +205,3 @@
+          -  <p>Well, it's finally happening! After all the planning, excitement and countless little decisions, we're almost ready for the big celebrations.</p>
+          -  <p>We've got the dates, the venue, the food and the music sorted (at least we hope so!). Now all that's left is for everyone to get together, eat, dance, laugh and have a great time.</p>
+          -  <p>Come prepared. We take our celebrations seriously!</p>
+          +  <p>It’s finally happening! On Sunday, 24 January, we’d love to see you right in the middle of the Baraat at 6 PM.</p>
+          +  <p>Join us for the Reception from 8 PM onwards at Golden Dream Banquet. And please stay for the midnight pheras. It would mean the world to have you there when we take our vows.</p>
+          +  <p>Save us a dance!</p>
+          @@ -216,3 +217,2 @@
+          -      <p><small>Son of</small>Dhimisha Mehta<br> &amp; Nilesh Mehta</p>
+          -      <p><small>Grandson of</small>Pradula Mehta<br> &amp; Nayanant Mehta</p>
+          -      <p><small>Brother of</small>Haiyanshi Mehta</p>
+          +      <p><small>Son of</small>Smt. Dhimisha Mehta<br> &amp; Sh. Nilesh Mehta</p>
+          +      <p><small>Grandson of</small>Smt. Pradula Mehta<br> &amp; Sh. Nayankant Mehta</p>
+          @@ -231 +231 @@
+          -  <h2 id="programTitle">The celebrations</h2>
+          +  <h2 id="programTitle">The wedding evening</h2>
+          @@ -234,7 +234 @@
+          -  <div class="actions"><button class="pill" data-go="11">View venue</button><a class="under" id="saveAll" download="Manay-Kirti.ics">Add to calendar</a></div>
+          -</dialog>
+          -<dialog id="look" class="stationery" aria-labelledby="lookName">
+          -  <button class="round close" aria-label="Close outfit">×</button>
+          -  <div class="eyebrow">What to wear</div>
+          -  <section class="styleCard"></section>
+          -  <button class="under" data-open="looks">See all functions</button>
+          +  <div class="actions"><button class="pill" data-go="7">View venue</button><a class="under" id="saveAll" download="Manay-Kirti.ics">Add to calendar</a></div>
+          @@ -244 +238 @@
+          -  <div class="eyebrow">23 &amp; 24 January 2027</div>
+          +  <div class="eyebrow">24 January 2027</div>
+          --- a/wedding.js
+          +++ b/wedding.js
+          @@ -4 +4 @@
+          -  dates:"23 & 24 January 2027", city:"Delhi",
+          +  dates:"24 January 2027", city:"Delhi",
+          @@ -21,6 +21,2 @@
+          -    {name:"Tilak Ceremony",short:"Tilak",day:23,at:"12:30",cover:"tilak",line:"From a simple promise to a sacred ritual, join us as we begin the wedding celebrations."},
+          -    {name:"Sangeet",day:23,at:"19:00",cover:"sleeve1",line:"We’ve saved you a spot on the dance floor. You pick the song."},
+          -    {name:"Mamera",full:"Mamera (Bhaat)",day:24,at:"08:00",cover:"sleeve0",line:"An early start with our mamas, our families and a tradition close to our hearts."},
+          -    {name:"Haldi",day:24,at:"11:00",cover:"sleeve2",line:"A little haldi on our cheeks. A little more on whoever gets too close."},
+          -    {name:"Baraat",day:24,at:"18:30",cover:"sleeve3",line:"When you hear the dhol, come find Manay. We’ll dance all the way to the gates."},
+          -    {name:"Reception",day:24,at:"20:00",onwards:true,cover:"garlands",line:"Stay with us for the midnight pheras as we take our vows."}
+          +    {name:"Baraat",day:24,at:"18:00",calendarId:"mk-20270124T130000Z@manay-kirti.invite",sequence:1,cover:"sleeve3",line:"When you hear the dhol, come find Manay. We’ll dance all the way to the gates."},
+          +    {name:"Reception",day:24,at:"20:00",onwards:true,cover:"garlands",line:"Followed by midnight pheras."}
+          @@ -31 +27 @@
+          -// The last two records share the wedding dress guidance.
+          +// One dress code for the evening.
+          @@ -33,4 +28,0 @@
+          - {title:"Tilak Ceremony",desc:"Traditional attire such as sarees, lehengas, suits, kurtas or Nehru jackets in vibrant, festive colours.",palette:["#c62655","#e58019","#b93528","#087e72","#633164"]},
+          - {title:"Sangeet",desc:"Indo-western outfits in glamorous night colours such as black, navy, wine, emerald, metallics and jewel tones.",palette:["#1f1b22","#182749","#691d39","#075245","#c5a15d","#4d336d"]},
+          - {title:"Mandap Muhurat / Mamera",note:"For Mama’s side of the family only",desc:"Traditional Bandhani-themed outfits in vibrant Gujarati colours.",palette:["#b91f32","#da3b69","#eaa114","#1c755b","#40316d"]},
+          - {title:"Haldi",desc:"Traditional or Indo-western outfits in shades of peach for a fresh, elegant look.",palette:["#ffdfc9","#ffcdab","#ffbc99","#f5a07a","#ef8d72"]},
+          INVITATION
+      - name: Update the illustrations, layout and interactions
+        working-directory: docs
+        run: |
+          set -euo pipefail
+          patch --batch --fuzz=0 -p1 <<'INVITATION'
+          --- a/artwork.js
+          +++ b/artwork.js
+          @@ -97,2 +97,2 @@
+          -      p < 5.85 ? 'letter' : p < 13.7 ? Math.max(0,Math.round((p-6.9)/1.25)) :
+          -      p < 15.1 ? 'postcard' : 'gate';
+          +      p < 5.85 ? 'letter' : p < 8.7 ? Math.round(trackAt(p)) :
+          +      p < 10.1 ? 'postcard' : 'gate';
+          --- a/main.js
+          +++ b/main.js
+          @@ -3 +3 @@
+          -const stops=[0,1.33,2.57,4,5.65,6.9,8.15,9.4,10.65,11.9,13.15,14.7,16,16.89];
+          +const stops=[0,1.33,2.57,4,5.65,6.9,8.15,9.7,11,11.89];
+          @@ -24 +24,3 @@
+          -const dateText=e=>e.day===23?'Sat, 23 Jan':'Sun, 24 Jan';
+          +const dateText=(e,long=false)=>new Date(timeISO(e)).toLocaleDateString('en-GB',{
+          + timeZone:'Asia/Kolkata', weekday:long?'long':'short', day:'numeric', month:long?'long':'short',year:long?'numeric':undefined
+          +});
+          @@ -37 +39 @@
+          -   const day=document.createElement('h3');day.textContent=(e.day===23?'Saturday, 23':'Sunday, 24')+' January 2027';programme.append(day)
+          +   const day=document.createElement('h3');day.textContent=dateText(e,true);programme.append(day)
+          @@ -111 +113 @@
+          - journey={from:current,to:stops[i],start:performance.now(),duration:clamp(abs(delta)*(i>=12?1030:i===1||i===2?905:560),380,1340)};
+          + journey={from:current,to:stops[i],start:performance.now(),duration:clamp(abs(delta)*(i>=8?1030:i===1||i===2?905:560),380,1340)};
+          @@ -185 +187 @@
+          -function showSwatch(group,style,detail=false){
+          +function showSwatch(group,style){
+          @@ -187 +189 @@
+          - const heading=document.createElement(detail?'h2':'h3');
+          + const heading=document.createElement('h3');
+          @@ -189 +190,0 @@
+          - if(detail)heading.id='lookName';
+          @@ -204,3 +204,0 @@
+          -$('#wear').onclick=()=>{
+          - showSwatch($('#look .styleCard'),info.attire[min(track,4)],true);openModal('look')
+          -};
+          @@ -211 +209 @@
+          - $('#trackNum').textContent='Track 0'+(i+1)+'  /  06';
+          + $('#trackNum').textContent='Track 0'+(i+1)+'  /  '+String(info.events.length).padStart(2,'0');
+          @@ -214 +211,0 @@
+          - $('#eventName').className=i===0||i===2?'long':'';
+          @@ -238 +235 @@
+          - if(current>=16.44&&!e.target.closest('button,a'))shower(e.clientX,e.clientY,75,true)
+          + if(current>=11.44&&!e.target.closest('button,a'))shower(e.clientX,e.clientY,75,true)
+          @@ -257 +254,3 @@
+          - ical.push('BEGIN:VEVENT','UID:mk-'+start+'@manay-kirti.invite','DTSTAMP:'+asDate(Date.now()),'DTSTART:'+start,
+          + // Preserve the old event ID so an updated start can replace an earlier calendar entry.
+          + const uid=event.calendarId||'mk-'+start+'@manay-kirti.invite';
+          + ical.push('BEGIN:VEVENT','UID:'+uid,'SEQUENCE:'+(event.sequence||0),'DTSTAMP:'+asDate(Date.now()),'DTSTART:'+start,
+          @@ -338,2 +337,2 @@
+          - const open=enter(6,6.84),out=enter(13.39,14.36);
+          - if(panel($('#mix'),enter(6.18,6.79)*exit(13.54,14.2),h*((1-open)*.31-out*.75),.72+open*.28)){
+          + const open=enter(6,6.84),out=enter(8.39,9.36);
+          + if(panel($('#mix'),enter(6.18,6.79)*exit(8.54,9.2),h*((1-open)*.31-out*.75),.72+open*.28)){
+          @@ -346,2 +345,2 @@
+          - const coming=enter(13.62,14.65),leaving=enter(14.91,15.75);
+          - if(panel($('#destination'),enter(13.69,14.33)*exit(15.08,15.65),h*(1-coming)*.86-h*leaving*.46,1-.2*leaving)){
+          + const coming=enter(8.62,9.65),leaving=enter(9.91,10.75);
+          + if(panel($('#destination'),enter(8.69,9.33)*exit(10.08,10.65),h*(1-coming)*.86-h*leaving*.46,1-.2*leaving)){
+          @@ -350 +349 @@
+          - const f=enter(16.17,16.87);
+          + const f=enter(11.17,11.87);
+          @@ -352 +351 @@
+          - const finale=enter(16.64,16.87);
+          + const finale=enter(11.64,11.87);
+          @@ -355,3 +354,8 @@
+          - panel($('#gateNames'),enter(15.73,15.97)*exit(16.05,16.35),0,.97+.20*enter(16.02,16.42));
+          - visible($('#stepIn'),enter(15.67,15.95)*exit(16.07,16.33));
+          - visible($('#advance'),enter(.52,1.08)*exit(15.37,15.76));
+          + const gate=enter(10.71,10.96)*exit(11.01,11.35);
+          + panel($('#gateLogo'),gate,0,reduced?1:.98+.02*enter(10.71,10.96)+.08*enter(11.01,11.35));
+          + // Leave the large monogram alone on the gate, keeping the header's spacing.
+          + const seal=$('.seal'),badge=1-enter(10.55,10.81)*exit(11.28,11.53);
+          + seal.style.opacity=badge;
+          + seal.inert=badge<.45;
+          + visible($('#stepIn'),enter(10.67,10.95)*exit(11.07,11.33));
+          + visible($('#advance'),enter(.52,1.08)*exit(10.37,10.76));
+          @@ -389 +393 @@
+          - const night=p>15.84;
+          + const night=p>10.84;
+          @@ -391 +395 @@
+          - const still=(p>=3.68&&p<=4.38)||(p>=14.47&&p<=15.11);
+          + const still=(p>=3.68&&p<=4.38)||(p>=9.47&&p<=10.11);
+          @@ -393 +397 @@
+          - if(changed||(p>2.94&&p<15.65))overlays(p);
+          + if(changed||(p>2.94&&p<10.65))overlays(p);
+          --- a/opening.js
+          +++ b/opening.js
+          @@ -8,0 +9,2 @@
+          +  music.defaultMuted = false;
+          +  music.muted = false;
+          @@ -25,0 +28 @@
+          +    if (!notice) return;
+          @@ -44,0 +48,5 @@
+          +  // Retry once when the browser has buffered enough audio, unless playback
+          +  // requires interaction. In that case only a guest gesture should retry.
+          +  music.addEventListener('canplay', () => {
+          +    if (opening && withMusic.hidden && !music.error) openWithMusic();
+          +  }, {once:true});
+          @@ -85,0 +94,2 @@
+          +  window.addEventListener('focus', openWithMusic);
+          +  document.addEventListener('prerenderingchange', openWithMusic, {once:true});
+          --- a/style.css
+          +++ b/style.css
+          @@ -30 +30 @@
+          -.seal{width:calc(var(--size)*1.36);aspect-ratio:1;display:grid;place-items:center;isolation:isolate;transform:rotate(0);transition:transform .45s;filter:drop-shadow(1px 3px 0 #66250c22)}
+          +.seal{width:clamp(64px,min(12.5dvh,20.5vw),112px);aspect-ratio:1;display:grid;place-items:center;isolation:isolate;transform:rotate(0);transition:transform .45s;filter:drop-shadow(1px 3px 0 #66250c22)}
+          @@ -33 +33 @@
+          -.seal img{width:65%;height:auto;display:block}
+          +.seal img{width:74%;height:auto;display:block}
+          @@ -36 +36 @@
+          - width:clamp(38px,5.9dvh,58px);aspect-ratio:366/323;
+          + width:clamp(60px,9dvh,88px);aspect-ratio:366/323;
+          @@ -170,2 +170,3 @@
+          -#ending{top:24%;color:var(--paper)}
+          -#ending .kicker i:after{color:var(--mango)}
+          +#ending{top:26%;color:var(--paper)}
+          +#ending .sharing{margin:clamp(10px,2.1dvh,24px) auto 0;font:700 clamp(24px,3.8dvh,40px)/1.12 Cormorant,Georgia,serif;text-shadow:0 2px 6px #031b16}
+          +#ending .sharing span{display:block;color:var(--gold);font-size:clamp(12px,1.65dvh,16px);margin-bottom:.36em;letter-spacing:.14em}
+          @@ -261 +262 @@
+          -  #ending{top:29%}
+          +  #ending{top:32%}
+          @@ -320,4 +321,15 @@
+          -#gateNames{position:absolute;top:37%;left:50%;text-align:center;color:var(--paper);font:400 min(6.3vw,9vh)/1.2 Bodoni,Georgia,serif;letter-spacing:-.042em;pointer-events:none;width:54%;text-wrap:balance}
+          -#gateNames i{color:var(--mango);font-size:.75em}
+          -
+          -@media(max-aspect-ratio:1/1){#gateNames{font-size:min(10.5vw,7.4dvh);width:70%;top:39%}}
+          +/* The same monogram is foil-coloured against the night sky. */
+          +#gateLogo{
+          + position:absolute;top:35.5%;left:50%;width:min(44vw,26dvh,270px);
+          + aspect-ratio:366/323;pointer-events:none;filter:drop-shadow(0 2px 3px #03160ce6);
+          + will-change:transform,opacity
+          +}
+          +#gateLogo::before{
+          + content:"";display:block;width:100%;height:100%;
+          + background:linear-gradient(112deg,#ffdf8d 10%,#fff6d5 46%,#ffd16e 90%);
+          + -webkit-mask:url(art/monogram.png) center/contain no-repeat;
+          + mask:url(art/monogram.png) center/contain no-repeat
+          +}
+          +@supports not ((mask-image:url("")) or (-webkit-mask-image:url(""))){
+          + #gateLogo::before{background:url(art/monogram.png) center/contain no-repeat;filter:brightness(0) invert(1)}
+          +}
+          @@ -340,2 +352,2 @@
+          - content:"";display:block;width:1.45em;height:1.15em;border-right:1px solid #965d303d;
+          - background:url(art/monogram.png) 0 center/1.08em auto no-repeat
+          + content:"";display:block;width:1.96em;height:1.5em;border-right:1px solid #965d303d;
+          + background:url(art/monogram.png) 0 center/1.52em auto no-repeat
+          @@ -373 +384,0 @@
+          -#look .styleCard{margin-bottom:1.5dvh}
+          @@ -426 +436,0 @@
+          -#eventName.long{font-size:min(4.9vw,8dvh);line-height:1.12}
+          @@ -452 +461,0 @@
+          - #eventName.long{font-size:min(4vw,7vh)}
+          @@ -473 +481,0 @@
+          - #eventName.long{font-size:min(10.25vw,5.9dvh)}
+          @@ -476,2 +484,2 @@
+          - #tracklist{display:grid;grid-template-columns:repeat(3,1fr);gap:.4dvh 1vw;width:min(83vw,460px)}
+          - #tracklist button{font-size:14px;min-height:36px}
+          + #tracklist{display:grid;grid-template-columns:repeat(2,1fr);gap:3vw;width:min(68vw,320px)}
+          + #tracklist button{font-size:14px;min-height:44px}
+          @@ -496,2 +504 @@
+          - .familypair br{display:none}
+          - .familypair br+*{margin:0}
+          + .familypair br{display:block}
+          @@ -609,0 +617,20 @@
+          +
+          +/* Reserve clear space for the seal above compact layouts. */
+          +@media(max-height:550px) and (min-aspect-ratio:1/1){
+          + .seal{width:clamp(52px,14dvh,70px)}
+          + header{top:max(2dvh,env(safe-area-inset-top))}
+          + #ending{top:28%}
+          + #ending h2{margin:.75dvh auto 1.8dvh}
+          + #ending .sharing{font-size:clamp(18px,4.7dvh,23px);margin-top:1.5dvh}
+          + #ending .sharing span{margin-bottom:.1em}
+          +}
+          +@media(max-aspect-ratio:1/1){
+          + header{padding:0 4vw;top:max(1.9dvh,env(safe-area-inset-top))}
+          + #gateLogo{top:36.5%}
+          + #families{padding-block:clamp(23px,3.8dvh,40px)}
+          +}
+          +@media(max-aspect-ratio:1/1) and (max-height:710px){
+          + .seal{width:min(10.7dvh,19vw)}
+          + #ending h2{margin:.5dvh auto 1.5dvh}
+          + #ending .sharing{margin-top:1.8dvh}
+          +}
+          --- a/world.js
+          +++ b/world.js
+          @@ -279,4 +278,0 @@
+          - ['#ffc327','#113929','#ffcd3b','#86141c'],
+          - ['#003d2d','#fff9e6','#004934','#ffda5d'],
+          - ['#a31521','#fff9e6','#b41d23','#ffe074'],
+          - ['#ffdf78','#143928','#ffe693','#91111f'],
+          @@ -286 +282 @@
+          -const trackAt=p=>clamp((p-6.9)/1.25,0,5);
+          +const trackAt=p=>clamp((p-6.9)/1.25,0,mixColors.length-1);
+          @@ -488 +484 @@
+          - if(p>5.96&&p<14.47)musicScene(p);
+          + if(p>5.96&&p<9.47)musicScene(p);
+          @@ -490,2 +486,2 @@
+          - if(p>13.51&&p<15.98)venueScene(p-3.75);
+          - if(p>15.11)archway(p-3.89);
+          + if(p>8.51&&p<10.98)venueScene(p+1.25);
+          + if(p>10.11)archway(p+1.11);
+          @@ -506 +502 @@
+          - const active=p<2.84||p>16.37||cloud.length>0;
+          + const active=p<2.84||p>11.37||cloud.length>0;
+          @@ -511 +507 @@
+          - if(p<2.84||p>16.37){
+          + if(p<2.84||p>11.37){
+          @@ -515 +511 @@
+          -   if(p<.6&&x>w*.22&&x<w*.78&&u<.65||p>1&&p<3&&y<h*.4||p>16.39&&y<h*.41&&x>.18*w&&x<.82*w)continue;
+          +   if(p<.6&&x>w*.22&&x<w*.78&&u<.65||p>1&&p<3&&y<h*.4||p>11.39&&y<h*.41&&x>.18*w&&x<.82*w)continue;
+          @@ -520 +516 @@
+          - if(p>16.72&&t-lastShow>2.2){
+          + if(p>11.72&&t-lastShow>2.2){
+          INVITATION
+
+      - name: Check every file against the Wedding Evening originals
+        working-directory: docs
+        run: |
+          set -euo pipefail
+          sed -i 's/$/\r/' Manay-Kirti.ics
+          test "$(find . -type f | wc -l)" -eq 44
+          sha256sum --check <<'FILES'
+          6064602d88e94a526d1f159e6c82c5a400b2f5e6bbeb3c8010734d6d73d08df0  Manay-Kirti.ics
+          e80c0e14ea56abb1e1de4c27d59b06421c2a7042164b1e03ab6b3965ec63ebfb  Read-me.txt
+          91f98c67ff634c7cfd5d7c0997ac6925b60d5225ed12319b110d4c647026e6a6  art/auto-small.webp
+          01bbc4db219dcac20323156a3bb90102bd4e126612692bcdae3947fae46d0ee9  art/auto.webp
+          f57abb06db1b441655bdcdc606318fcb48464d760c417e92d59adef91eeb7afb  art/band.webp
+          c30b2b64c66341623370aaa6917cb244572faf3cf3094e21b24645a24d189943  art/cp.webp
+          0150ef1c97c454e43e934ac303d06c573a3f1fce174170a2f4d83a53f5457aa2  art/delhi-small.webp
+          fd8b329515b22f68529fa35266df56a2d2ed93b7b3e29db1f25dd1f365722e29  art/delhi.webp
+          5f2e4f1f75d50d8e8517c80d052a849c17f9bc5dfda3138802c5e61294fc58b5  art/entrance.webp
+          787d6db29676a55cd2f66c73d1f39212fa337b21d3809f8dcff39132aaee0b45  art/envelope.webp
+          61548a0f8ac1e7495aa857425c394c14f0988efe462e536b236eb5328c583ba0  art/garlands.webp
+          f5ec9b9bf8040e518a61b05f5948c2675ba7f1727acee0791e9b0383f6878fdf  art/grain.png
+          9ebbe12c9eec29a6ac90a6c7527e37de4fadb33632816b9ae2834a4dbff021d2  art/instrumental.mp3
+          3f96dc847487d8d41094325f0b961937c746d35c815520d8d20514ed59d5b15e  art/lawn.webp
+          41f6380aad841509709cae145884561d2fd6d3926f1e4b2ff0daf9d7531be056  art/monogram.png
+          aa46744d534fc1d241ae914ca2b73baad737699ea62ddd165cfce1a73ca60697  art/postcard.webp
+          0a71aec6acafb4c5dab2ea26fdc46552ab1bade6e1f22857da5cbe7c48ded690  art/sleeve3.webp
+          cfbe0e5dd07e1c96fd4aa5f33464d599f929ae78c00f0b69d0d96a0c02c76fab  art/snap0.webp
+          6bfee579326f75582cf992c1027c2b0e22035814e223eef619252f942559908b  art/snap1.webp
+          782d5befeb51b8de006303b6446f6672ef10a1035aee373ad184de9d1adf8953  art/snap2.webp
+          0df6ddb492541d873367f9d9590d5f3ce58b0950a297b083740122cb21c2d1eb  art/snap3.webp
+          b5dbae56a4e6615dbfe3edae888ba43e003206fd70c445bf2e732ab97a489483  art/snap4.webp
+          f23fc44bb9bdab33e3be4ad76446c977d78f9c16ab6e88e4a164055d2deee3a6  art/vine-small.webp
+          d0be06cf420b4af9f301223d58bddaa42a9dd19d23212455263db66e43bcb257  art/vine.webp
+          b30872ba022402b2c709b71b0e4352bf7e1b6d14a915df590293ca8115f0006a  artwork.js
+          931dfe2e0cd3c9443295f5c1d754b8a8403bf060df50c1d5900267ade83d0046  fonts/bodoni-moda.txt
+          b0ee45058a802348f965295de05e1e23d929b048863db8232765b42d0fddf1b4  fonts/bodonimoda_400regular.woff2
+          462640f7b2df8795bb2e4cc32d09aac39f9e34f0ae47871504f4b54d059eb652  fonts/bodonimoda_400regular_italic.woff2
+          1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b  fonts/caveat.txt
+          6b20c507311cfc822824aea31e27b8e382fff2b79eb229a18de3be49a9af49a9  fonts/caveat_700bold.woff2
+          60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956  fonts/cormorant-garamond.txt
+          99f22fad1095a7d9e6811362923507188a5dd6e78e57e01016ea8b302a99f741  fonts/cormorantgaramond_700bold.woff2
+          2bada5ea45c3c63b7f1ea1f88ce9672c9e4f0c42b2c3b7378949084fe55a3066  fonts/dm-mono.txt
+          9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1  fonts/dm-sans.txt
+          4ec56ab8c206510b9d8ec393fdc7e3e9b2d1c3792058060c46fbb1dae10483f1  fonts/dmmono_400regular.woff2
+          bcb89912f57981ef77f492afa0ff99defe390b76a2f59dab68ae130597ac220c  fonts/dmsans_400regular.woff2
+          01dbb4f2443f36d1462d8c41cf78b871787826fda553ca64af07e64880455ccc  fonts/dmsans_700bold.woff2
+          f1debf870cfadecfede03b27fc443f54263909aef491ccefcb83e8c6fae1c8b4  icon.png
+          21da9723fd680109775c699ec2e5c042d0ac7e4148d1064eba170b9f26df0332  index.html
+          c906fde526fef22744e6e8290ec635731a526147b11e9c532b8a025230d61456  main.js
+          d6da4be87bbebd30bb8a1666529f963d25dfccdfb26b3251f2ea513124810883  opening.js
+          cf3ffeb5c7336335ed8e0dbb83b3f58adbf365975891fae3fed04a868def2a69  style.css
+          f26af5b165a8482fc63ddfe0f9c6e6546f2a86ab15933ddf0c42a6c9da669b1b  wedding.js
+          9afaf4f93d4268e135c0b50e6cc0a5b678b19c6ded1381fd32af5ed877bb728c  world.js
+          FILES
+      - name: Save the verified site in the Pages folder
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs
+          git commit -m 'Publish Manay and Kirti wedding evening invitation'
+          git push origin HEAD:main
