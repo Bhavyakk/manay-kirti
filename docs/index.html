@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff3d7">
+  <title>Manay &amp; Kirti · 24 January 2027</title>
+  <meta name="description" content="Join Manay and Kirti at Golden Dream Banquet, Noida, on 24 January 2027. Baraat at 6 PM and Reception from 8 PM onwards, followed by midnight pheras.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="fonts/bodonimoda_400regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dmsans_700bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/auto-small.webp" as="image" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" href="art/auto.webp" as="image" media="not all and (max-width: 600px)" fetchpriority="high">
+  <link rel="preload" href="art/delhi-small.webp" as="image" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" href="art/delhi.webp" as="image" media="not all and (max-width: 600px)" fetchpriority="high">
+  <link rel="preload" href="art/vine-small.webp" as="image" media="(max-width: 600px)" fetchpriority="high">
+  <link rel="preload" href="art/vine.webp" as="image" media="not all and (max-width: 600px)" fetchpriority="high">
+  <link rel="preload" href="opening.js" as="script">
+  <script src="wedding.js" defer></script>
+  <script src="artwork.js" defer></script>
+  <script src="world.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+<audio id="soundtrack" src="art/instrumental.mp3" autoplay playsinline preload="auto" loop></audio>
+<div id="route"></div>
+<main id="stage" aria-label="Wedding invitation">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <header>
+    <button class="seal" data-go="0" aria-label="Back to the beginning">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><ellipse id="petal" cx="50" cy="50" rx="14" ry="49"/></defs><g fill="#fffae5"><use href="#petal"/><use href="#petal" transform="rotate(30 50 50)"/><use href="#petal" transform="rotate(60 50 50)"/><use href="#petal" transform="rotate(90 50 50)"/><use href="#petal" transform="rotate(120 50 50)"/><use href="#petal" transform="rotate(150 50 50)"/></g><circle cx="50" cy="50" r="40" stroke="#b45331" stroke-dasharray="1.5 3" fill="none" stroke-width="1.6"/></svg>
+      <img src="art/monogram.png" width="366" height="323" alt="Manay and Kirti">
+    </button>
+    <div class="tools">
+      <button class="round" id="sound" aria-label="Play music"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button class="round" id="openMenu" aria-label="Open menu" aria-haspopup="dialog"><span class="burger"></span></button>
+    </div>
+  </header>
+  <section id="hero">
+    <div class="eyebrow intro">Baraat &amp; Reception</div>
+    <h1><span data-val="groom">Manay</span> <i>&amp;</i> <span data-val="bride">Kirti</span></h1>
+    <div class="when"><span data-val="dates">24 January 2027</span><svg class="heart" aria-hidden="true" viewBox="0 0 32 32"><path d="M15 29C11 23 0 17 1 9Q4-1 15 7Q26-4 30 7C33 15 23 21 15 29Z"/></svg><span data-val="city">Delhi</span></div>
+  </section>
+  <button class="pill" id="fly" data-go="1"><span class="ridePrompt">Scroll to ride</span><span class="rideSound" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg>Ride with music</span></button>
+  <script src="opening.js" async></script>
+  <section id="ride" class="panel stop" hidden>
+    <div class="streetName">M&amp;K</div>
+    <h2>Dilli Se <em>Dil Tak!</em></h2>
+    <p>Both from Delhi, yet fate had a plan,<br>To bring us together where IMT began.</p>
+  </section>
+  <section id="rohini" class="panel stop" hidden>
+    <div class="streetName">M&amp;K</div>
+    <h2>We're Getting <em>Married!</em></h2>
+    <p>Join us for the Baraat at 6 PM and the Reception from 8 PM onwards, followed by midnight pheras.</p>
+    <button class="under" data-open="families">Meet our families</button>
+  </section>
+  <button title="Honk the horn" id="horn" aria-label="Honk the auto horn" hidden><span>Tap to honk!</span></button>
+  <section id="album" class="panel" hidden>
+    <div class="eyebrow kicker"><i></i>From campus to corporate<i></i></div>
+    <h2>How <em>we</em> met</h2>
+    <div id="polaroids"></div>
+    <button class="hand" id="chapterOne">Tap a page from our story</button>
+  </section>
+  <section class="panel" id="count" hidden aria-label="Wedding countdown">
+    <div class="slate">
+      <div class="clapArt"><svg viewBox="0 0 900 640" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <linearGradient id="lac" x1="0" y1="0" x2=".9" y2="1">
+   <stop stop-color="#005539"/><stop offset="1" stop-color="#002f20"/>
+  </linearGradient>
+  <linearGradient id="petalPaint" x2=".75" y2="1"><stop stop-color="#9f1021"/><stop offset=".6" stop-color="#df2225"/><stop offset="1" stop-color="#fe9540"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fce7a0"/><stop offset=".34" stop-color="#e5a537"/><stop offset=".61" stop-color="#fff0a1"/><stop offset="1" stop-color="#ad621b"/></linearGradient>
+  <pattern id="stripe" width="363" height="80" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)">
+    <rect width="364" height="80" fill="#f07312"/><path d="M0 0h61v80H0" fill="#c51923"/><path d="M60 0h61v80H60" fill="#fff7dd"/><path d="M120 0h61v80h-61" fill="#003d29"/><path d="M180 0h61v80h-61" fill="#078458"/><path d="M240 0h61v80h-61" fill="#ffc10b"/><path d="M300 0h62v80h-62" fill="#bc1724"/>
+  </pattern>
+  <g id="pet" stroke="#ffbc5f" stroke-width="1.65" stroke-linejoin="round">
+    <path d="M0 0Q-20-12-10-30Q-4-38 0-46Q4-38 10-30Q20-12 0 0Z" fill="url(#petalPaint)"/>
+    <path d="M0-6V-31" fill="none" stroke-width=".9"/>
+  </g>
+  <g id="lotus">
+    <use href="#pet" transform="rotate(-73) scale(.76 .91)"/><use href="#pet" transform="rotate(73) scale(.76 .91)"/>
+    <use href="#pet" transform="rotate(-35) scale(.88 1)"/><use href="#pet" transform="rotate(35) scale(.88 1)"/>
+    <use href="#pet" transform="scale(1 1.15)"/><path d="M-38-9Q-15 15 0 4Q15 15 38-9Q24 1 0-3Q-15 1-38-9" fill="#0b8550" stroke="#ffcb61" stroke-width="1.8"/>
+    <circle r="6.3" fill="#ae2429" stroke="#ffce58" stroke-width="2"/><circle r="2.9" fill="#ffde79"/>
+  </g>
+  <pattern id="scrolls" width="91" height="18" patternUnits="userSpaceOnUse">
+    <rect width="91" height="18" fill="#9e1e27"/>
+    <path d="M9 9Q21-3 43 9T79 9M18 8Q27 3 32 9T42 10M75 10Q69 16 62 10T49 9" stroke="#f4b33d" stroke-width="1.4" fill="none"/>
+    <path d="M18 12Q24 5 35 13Q27 17 18 12M54 5Q65 1 73 7Q63 11 54 5" fill="#4eae73"/>
+    <g transform="translate(4 9)" fill="#ffca53"><ellipse rx="3" ry="8"/><ellipse rx="3" ry="8" transform="rotate(60)"/><ellipse rx="3" ry="8" transform="rotate(-60)"/><circle r="2.2" fill="#ae2625"/></g>
+  </pattern>
+  <g id="bar"><rect width="880" height="64" x="10" y="125" rx="6" fill="url(#stripe)" stroke="#5c2526" stroke-width="4"/><path d="M14 129H887" stroke="#ffcf89" opacity=".64" stroke-width="2"/></g>
+  <g id="trim"><rect x="14" y="252" width="872" height="18" fill="url(#scrolls)"/></g>
+</defs>
+<rect x="10" y="191" width="880" height="439" rx="6" fill="url(#lac)" stroke="#69291b" stroke-width="6"/>
+<rect x="13" y="194" width="874" height="433" rx="4" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<use href="#trim"/><use href="#trim" transform="translate(0 351)"/>
+<g transform="translate(232 252) rotate(90)"><rect y="198" width="371" height="18" fill="url(#scrolls)"/></g>
+<g transform="translate(1082 252) rotate(90)"><rect y="198" width="371" height="18" fill="url(#scrolls)"/></g>
+<rect x="33" y="269" width="834" height="335" rx="30" fill="none" stroke="#efbd4b" stroke-width="3.5"/>
+<use href="#bar" id="hinged"/>
+<use href="#bar" transform="translate(0 66)"/>
+<path d="M11 185L10 149Q14 116 46 126Q61 129 75 156L105 222Q116 255 80 258H34Q9 257 10 235Z" fill="#006445" stroke="#6a201b" stroke-width="9"/>
+<path d="M11 185L10 149Q14 116 46 126Q61 129 75 156L105 222Q116 255 80 258H34Q9 257 10 235Z" fill="none" stroke="#efbc49" stroke-width="3.5"/>
+<g fill="url(#gold)" stroke="#64251e" stroke-width="4"><circle cx="43" cy="154" r="13"/><circle cx="78" cy="222" r="13"/></g>
+<use href="#lotus" transform="translate(39 223) scale(.56)"/>
+<use href="#lotus" transform="translate(50 269) rotate(136) scale(1.1)"/>
+<use href="#lotus" transform="translate(854 269) rotate(-133) scale(1.1)"/>
+<use href="#lotus" transform="translate(47 596) rotate(40) scale(1.1)"/>
+<use href="#lotus" transform="translate(853 596) rotate(-40) scale(1.1)"/>
+</svg>
+</div>
+      <div class="countBody">
+        <h2 id="showtime">The first show starts in</h2>
+        <div id="clock" role="timer" aria-label="Time until the Baraat"></div>
+      </div>
+    </div>
+    <div class="firstTime">Baraat · 24 Jan 2027 · 6 PM IST</div>
+    <button class="pill letterButton" type="button" data-open="letter" aria-haspopup="dialog" aria-controls="letter">
+      <img data-art="envelope" alt="" width="216" height="111">
+      Open Our Invitation Letter
+    </button>
+  </section>
+  <section id="mix" class="panel" hidden aria-label="Wedding schedule">
+    <div class="eyebrow kicker"><i></i>The wedding mixtape<i></i></div>
+    <div class="player">
+      <div class="crate">
+        <div class="record" id="record" aria-hidden="true"><span class="disc"><b></b></span><span class="jacket"></span></div>
+      </div>
+      <div class="details">
+        <div id="trackInfo" aria-live="polite">
+          <div class="eyebrow" id="trackNum"></div>
+          <h2 id="eventName"></h2>
+          <div class="eventTime"></div>
+          <p id="lyric"></p>
+          <div class="tracklinks"><button id="wear" data-open="looks">What to wear</button><button data-open="programme">Evening schedule</button></div>
+        </div>
+      </div>
+    </div>
+    <div id="tracklist" aria-label="Choose a function"></div>
+  </section>
+  <section id="destination" class="panel" hidden>
+    <button class="postcard" title="Turn over the postcard" aria-label="Turn over our postcard" aria-describedby="postcardGreeting">
+      <span class="paper">
+        <span class="front"><img data-art="postcard" width="881" height="881" alt="Manay and Kirti dancing with dandiya sticks under strings of lights"><span class="greetings" id="postcardGreeting">With love from <strong>Manay and Kirti</strong></span></span>
+        <span class="back"><span class="eyebrow">Special delivery</span><strong data-val="venue"></strong><span data-val="address"></span><span class="hand">See you at the gates!<br>Manay &amp; Kirti</span></span>
+      </span>
+    </button>
+    <div class="address">
+      <div class="eyebrow">Wedding venue</div>
+      <h2 data-val="venue"></h2>
+      <p data-val="address"></p>
+      <div class="venueDates" data-val="dates"></div>
+      <div class="actions"><a class="pill" id="map" target="_blank" rel="noopener">Find venue <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 10a8 8 0 1116 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg></a><a id="dates" download="Manay-Kirti.ics">Add to calendar</a></div>
+    </div>
+  </section>
+  <section id="ending" class="panel" hidden>
+    <h2>Coming to the <em>baraat?</em></h2>
+    <button class="pill rsvp">RSVP <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z M2 5l10 8 10-8"/></svg></button>
+    <p class="sharing"><span class="eyebrow">Sharing the Joy</span>Haiyanshi Mehta</p>
+  </section>
+  <div id="gateLogo" role="img" aria-label="Manay and Kirti monogram" hidden></div>
+  <button id="stepIn" class="pill" data-go="9" hidden>Join the baraat</button>
+  <button id="again" class="pill" data-go="0" hidden>Ride again</button>
+  <canvas id="effects" aria-hidden="true"></canvas>
+  <button id="advance" class="round" hidden aria-label="Continue to next scene"><svg viewBox="0 0 24 24"><path d="M5 6l7 7 7-7M5 13l7 7 7-7"/></svg></button>
+  <footer id="credit" hidden>
+    <a href="https://www.instagram.com/nimantranclub?avpt=MXc3OHQxOGh3c3dsMw%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Made with love by Nimantran Club on Instagram (opens in a new tab)">
+      <span>Made with love by <strong>Nimantran Club</strong></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.65" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </footer>
+</main>
+<dialog id="menu" aria-label="Invitation menu">
+  <button class="round close" aria-label="Close menu">×</button>
+  <nav>
+    <div class="eyebrow kicker"><i></i>Our wedding<i></i></div>
+    <button data-go="0">The invitation</button>
+    <button data-go="1">Our Delhi ride</button>
+    <button data-open="families">Our families</button>
+    <button data-go="3">How we met</button>
+    <button data-go="4">Countdown</button>
+    <button data-open="letter" aria-haspopup="dialog" aria-controls="letter">A letter from us</button>
+    <button data-open="programme">Evening schedule</button>
+    <button data-go="5">Wedding mixtape</button>
+    <button data-open="looks">What to wear</button>
+    <button data-go="7">Venue &amp; directions</button>
+    <button data-go="8">Join the baraat</button>
+    <button class="pill rsvp">RSVP <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z M2 5l10 8 10-8"/></svg></button>
+  </nav>
+</dialog>
+<dialog id="viewer" aria-labelledby="chapter">
+  <button class="round close" aria-label="Close illustration">×</button>
+  <img alt="The couple’s story">
+  <div class="eyebrow context"></div>
+  <h2 id="chapter"></h2><p class="storyDetail"></p>
+  <div class="viewActions"><button class="round" id="before" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="hand"></span><button class="round" id="after" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</dialog>
+<dialog id="letter" class="stationery" aria-labelledby="dear">
+  <button class="round close" aria-label="Close letter">×</button>
+  <div class="eyebrow">A letter from us</div>
+  <h2 id="dear">Dearest Family<br>&amp; Friends,</h2>
+  <p>It’s finally happening! On Sunday, 24 January, we’d love to see you right in the middle of the Baraat at 6 PM.</p>
+  <p>Join us for the Reception from 8 PM onwards at Golden Dream Banquet. And please stay for the midnight pheras. It would mean the world to have you there when we take our vows.</p>
+  <p>Save us a dance!</p>
+  <div class="signature">With love,<br>Manay &amp; Kirti</div>
+</dialog>
+<dialog class="stationery" id="families" aria-labelledby="famTitle">
+  <button class="round close" aria-label="Close families">×</button>
+  <div class="eyebrow">With the blessings of</div>
+  <h2 id="famTitle">Our families</h2>
+  <div class="familypair">
+    <section>
+      <h3>Manay Mehta</h3>
+      <p><small>Son of</small>Smt. Dhimisha Mehta<br> &amp; Sh. Nilesh Mehta</p>
+      <p><small>Grandson of</small>Smt. Pradula Mehta<br> &amp; Sh. Nayankant Mehta</p>
+    </section>
+    <section>
+      <h3>Kirti Goel</h3>
+      <p><small>Daughter of</small>Smt. Sharmila Goel<br> &amp; Sh. Devi Ram Goel</p>
+      <p><small>Granddaughter of</small>Late Smt. Kamla Devi<br> &amp; Late Sh. Tilak Ram Goel</p>
+    </section>
+  </div>
+  <div class="familyEnd">Please join us and bless the couple as they begin their married life together.</div>
+</dialog>
+<dialog id="programme" class="stationery" aria-labelledby="programTitle">
+  <button class="round close" aria-label="Close schedule">×</button>
+  <div class="eyebrow">Golden Dream Banquet · Noida</div>
+  <h2 id="programTitle">The wedding evening</h2>
+  <div class="list"></div>
+  <button class="under" data-open="looks">What to wear</button>
+  <div class="actions"><button class="pill" data-go="7">View venue</button><a class="under" id="saveAll" download="Manay-Kirti.ics">Add to calendar</a></div>
+</dialog>
+<dialog id="looks" class="stationery" aria-labelledby="lookBook">
+  <button class="round close" aria-label="Close outfit guide">×</button>
+  <div class="eyebrow">24 January 2027</div>
+  <h2 id="lookBook">What to wear</h2>
+  <div class="lookBookList"></div>
+</dialog>
+<dialog id="reply" aria-label="RSVP">
+  <button class="round close" aria-label="Close RSVP">×</button>
+  <div class="eyebrow kicker"><i></i>RSVP<i></i></div>
+  <form>
+    <h2>Count me <em>in?</em></h2>
+    <label>Your name<input name="guest" placeholder="Full name" autocomplete="name" required maxlength="65" pattern=".*\S.*"></label>
+    <fieldset><legend>Will you be joining us?</legend><div class="pair"><label><input name="yes" value="yes" type="radio" checked> I’ll be there</label><label><input name="yes" value="no" type="radio"> Can’t make it</label></div></fieldset>
+    <label id="countLabel">Guests, including you<input name="people" type="number" required min="1" max="25" value="1"></label>
+    <label>A note for the couple <input name="wish" maxlength="180" placeholder="Optional"></label>
+    <button class="pill">Preview reply</button>
+  </form>
+  <div id="ready" hidden>
+    <h2>Ready to <em>send!</em></h2>
+    <p id="preview"></p>
+    <p class="small" id="sendHint"></p>
+    <a class="pill" id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">Open WhatsApp</a>
+    <div class="pair"><button id="edit">Edit reply</button><button id="copy">Copy text</button></div>
+  </div>
+</dialog>
+<div role="status" id="notice"></div>
+<noscript>Turn on JavaScript to open this interactive wedding invitation.</noscript>
+</body>
+</html>

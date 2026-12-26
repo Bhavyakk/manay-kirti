@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Manay and Kirti//Wedding//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Manay & Kirti
+BEGIN:VEVENT
+UID:mk-20270124T130000Z@manay-kirti.invite
+SEQUENCE:1
+DTSTAMP:20261226T101210Z
+DTSTART:20270124T123000Z
+SUMMARY:Manay & Kirti — Baraat
+LOCATION:Golden Dream Banquet\, Khasra No. 607\, near Diamond Crown\, Hoshi
+ yarpur\, Sector 51\, Noida\, Uttar Pradesh 201303
+URL:https://share.google/d4YzzLvKc7QsHRWIg
+DESCRIPTION:https://share.google/d4YzzLvKc7QsHRWIg
+END:VEVENT
+BEGIN:VEVENT
+UID:mk-20270124T143000Z@manay-kirti.invite
+SEQUENCE:0
+DTSTAMP:20261226T101210Z
+DTSTART:20270124T143000Z
+SUMMARY:Manay & Kirti — Reception
+LOCATION:Golden Dream Banquet\, Khasra No. 607\, near Diamond Crown\, Hoshi
+ yarpur\, Sector 51\, Noida\, Uttar Pradesh 201303
+URL:https://share.google/d4YzzLvKc7QsHRWIg
+DESCRIPTION:Reception from 8 PM onwards. Midnight pheras follow. https://sh
+ are.google/d4YzzLvKc7QsHRWIg
+END:VEVENT
+BEGIN:VEVENT
+UID:mk-20270124T183000Z@manay-kirti.invite
+SEQUENCE:0
+DTSTAMP:20261226T101210Z
+DTSTART:20270124T183000Z
+SUMMARY:Manay & Kirti — Midnight pheras
+LOCATION:Golden Dream Banquet\, Khasra No. 607\, near Diamond Crown\, Hoshi
+ yarpur\, Sector 51\, Noida\, Uttar Pradesh 201303
+URL:https://share.google/d4YzzLvKc7QsHRWIg
+DESCRIPTION:Following the reception on 24 January. https://share.google/d4Y
+ zzLvKc7QsHRWIg
+END:VEVENT
+END:VCALENDAR

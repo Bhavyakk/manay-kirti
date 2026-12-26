@@ -1,0 +1,20 @@
+Manay & Kirti  •  Wedding evening
+Sunday, 24 January 2027  •  Golden Dream Banquet, Noida
+
+6 PM   Baraat
+8 PM onwards   Reception
+Followed by midnight pheras
+
+OPEN THE INVITATION
+Extract the ZIP and open index.html in a browser. For static hosting, place index.html, the other site files and the art and fonts folders together at the root of the deployment.
+
+GUEST TOOLS
+Choose Evening schedule from the menu to see the times. Select a function to see its illustrated record, or choose What to wear for the evening’s dress code.
+Choose View venue for the address, then Find venue to open the map. Add to calendar saves all three entries. A separate copy is included as Manay-Kirti.ics. All times are in India Standard Time. The midnight pheras are at the start of 25 January, immediately after the Reception.
+RSVP prepares a WhatsApp message. Guests pick a chat and press Send in WhatsApp. The website does not store replies. WhatsApp and the venue link need an internet connection.
+
+MUSIC
+The music starts on opening wherever the browser allows it. If prompted, tap Ride with music. The same song plays through the whole invitation. Tap the sound icon to pause or resume.
+
+EDITING
+The event details, address, story and outfit suggestions are in wedding.js. The letter and family details are in index.html. The calendar download uses the schedule in wedding.js. Refresh the separate calendar file if the schedule changes.
